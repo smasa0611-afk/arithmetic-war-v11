@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arithmetic War | Tactical Visual Map</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Top HUD -->
+  <header class="hud">
+    <div class="hud-left">
+      <span class="chip">ID:12345678</span>
+      <span class="sep">|</span>
+      <span class="chip">RANK 1</span>
+    </div>
+    <div class="hud-right">
+      <span class="chip">0 GOLD</span>
+    </div>
+  </header>
+
+  <!-- Map Panel Header -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title-wrap">
+        <div class="panel-title">TACTICAL VISUAL MAP</div>
+        <div class="panel-sub">県を選択すると戦闘開始（解放済み県はネオン発光）</div>
+      </div>
+
+      <div class="panel-actions">
+        <div class="rate">
+          解放率：<span id="rateValue">0</span> %
+        </div>
+        <button id="saveBtn" class="btn">保存</button>
+      </div>
+    </div>
+
+    <!-- Map Frame -->
+    <div class="map-frame">
+      <div class="map-inner">
+        <!-- SVG will be injected here -->
+        <div id="mapMount" class="map-mount" aria-label="Japan map"></div>
+
+        <!-- Helper -->
+        <div class="hint">
+          <div class="hint-title">操作</div>
+          <div class="hint-body">
+            ・県をクリック：解放/未解放を切替<br/>
+            ・保存：状態を保持（localStorage）<br/>
+            ・次回：本物の47分割SVGに差し替え
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>

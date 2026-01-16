@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>算数戦記：日本奪還 v11</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif+JP:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- 背景レイヤ（各シーンの背景はCSS） -->
+    <div id="bg-visual-layer" aria-hidden="true"></div>
+
+    <!-- グローバルヘッダー（ログイン成功後に表示） -->
+    <header id="global-header" class="hidden">
+      <div class="user-stats">
+        <span id="stat-name">---</span>
+        <span class="sep">|</span>
+        <span id="stat-level">Lv.1</span>
+      </div>
+      <div class="currency">
+        <span id="stat-gold">0</span>
+        <small>GOLD</small>
+      </div>
+    </header>
+
+    <main id="scene-container">
+      <!-- タイトル -->
+      <section id="scene-title" class="scene active">
+        <div class="title-ui">
+          <div class="title-branding">
+            <h1 class="main-logo glow">ARITHMETIC WAR</h1>
+            <p class="jp-title">算数戦記：日本奪還</p>
+            <p class="tagline">RECLAIM THE JAPAN</p>
+
+            <div class="start-trigger">
+              <button id="btn-start" class="primary-btn">
+                TACTICAL START
+              </button>
+            </div>
+
+            <p class="micro-note">
+              ※最初の操作でBGMが確実に開始します（自動再生制限対策）
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ログイン（最初から／続きから） -->
+      <section id="scene-loginChoice" class="scene">
+        <div class="glass-card">
+          <h2>軍籍端末 / LOGIN</h2>
+
+          <input
+            type="number"
+            id="login-id"
+            placeholder="8桁の数字ID"
+            inputmode="numeric"
+          />
+
+          <div class="choice-row">
+            <button id="btn-new" class="primary-btn">
+              最初から（軍籍登録）
+            </button>
+            <button id="btn-continue" class="primary-btn subtle">
+              続きから（帰還）
+            </button>
+          </div>
+
+          <p class="login-note">
+            ・初回は「最初から」→ 始源体（アバター）選択へ<br />
+            ・「続きから」は同じIDの保存データが必要です
+          </p>
+        </div>
+      </section>
+
+      <!-- アバター選択儀式 -->
+      <section id="scene-avatarRitual" class="scene">
+        <div class="ritual-wrap">
+          <div class="ritual-head glass-slab">
+            <h2>始源体選定の儀 / CHOOSE YOUR ORIGIN</h2>
+            <p>
+              15系統から1体を選べ（※ダミー画像。後で差し替えOK）
+            </p>
+          </div>
+
+          <div id="avatar-grid" class="avatar-grid"></div>
+
+          <div class="ritual-foot glass-slab">
+            <div class="selected-info">
+              選択中：
+              <span id="selected-avatar-name">未選択</span>
+            </div>
+
+            <button
+              id="btn-avatar-confirm"
+              class="primary-btn"
+              disabled
+            >
+              この始源体で出撃
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- タクティカル・ビジュアルマップ（グリッド） -->
+      <section id="scene-homeMap" class="scene">
+        <div class="map-hud glass-slab">
+          <div class="hud-row">
+            <h2>TACTICAL VISUAL MAP</h2>
+            <div class="hud-right">
+              解放率：
+              <span id="liberation-rate">0</span>%
+              <button id="btn-save" class="mini-btn">保存</button>
+            </div>
+          </div>
+
+          <div class="hud-sub">
+            県を選択すると戦闘開始（解放済み県はネオン発光）
+          </div>
+        </div>
+
+        <div
+          id="tactical-map"
+          class="tactical-map"
+          aria-label="Japan Tactical Grid Map"
+        ></div>
+      </section>
+
+      <!-- バトル -->
+      <section id="scene-battle" class="scene">
+        <div class="battle-header">
+          <h3 id="battle-enemy-name">---</h3>
+          <div class="hp-gauge enemy">
+            <div id="enemy-hp-fill"></div>
+          </div>
+        </div>
+
+        <div id="enemy-view">👾</div>
+
+        <div class="battle-interaction">
+          <div id="quiz-card" class="glass-card">
+            <div id="quiz-attribute-icon"></div>
+            <div id="quiz-question-text">---</div>
+
+            <input
+              type="number"
+              id="quiz-answer-input"
+              placeholder="ANS"
+              inputmode="numeric"
+            />
+
+            <button id="btn-quiz-submit">ATTACK</button>
+          </div>
+
+          <div class="hp-gauge player">
+            <div id="player-hp-fill"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== BGM（共通） ===== -->
+    <audio
+      id="bgm"
+      src="./assets/bgm/title.mp3"
+      preload="auto"
+      loop
+    ></audio>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

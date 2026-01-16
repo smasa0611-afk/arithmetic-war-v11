@@ -1,0 +1,779 @@
+:root {
+  --font-en: "Cinzel", serif;
+  --font-jp: "Noto Serif JP", serif;
+
+  --accent: rgba(90, 220, 255, .88);
+  --accent-strong: rgba(90, 220, 255, 1);
+  --glass: rgba(14, 18, 22, .46);
+  --glass-2: rgba(14, 18, 22, .28);
+  --stroke: rgba(255,255,255,.18);
+  --text: rgba(245,250,255,.92);
+  --muted: rgba(245,250,255,.62);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height:100%;
+  margin:0;
+}
+
+body {
+  font-family: var(--font-jp);
+  background:#05070a;
+  color: var(--text);
+  overflow:hidden;
+}
+
+/* 背景レイヤ */
+#bg-visual-layer {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+#app {
+  position:relative;
+  height:100vh;
+  width:100vw;
+  z-index:1;
+}
+
+/* ヘッダー */
+#global-header {
+  position:fixed;
+  top:18px;
+  left:18px;
+  right:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:14px;
+  background: rgba(0,0,0,.24);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+  z-index:10;
+}
+
+#global-header.hidden {
+  display:none;
+}
+
+#global-header .user-stats {
+  font-family: var(--font-en);
+  letter-spacing:.06em;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+#global-header .user-stats .sep {
+  opacity:.45;
+}
+
+#global-header .currency {
+  font-family: var(--font-en);
+  letter-spacing:.06em;
+}
+
+/* シーン */
+.scene {
+  display:none;
+  position:relative;
+  height:100vh;
+  width:100vw;
+  z-index:2;
+}
+
+.scene.active {
+  display:block;
+}
+
+/* ===== 共通パーツ ===== */
+.glass-card {
+  width: min(560px, 92vw);
+  margin: 0 auto;
+  margin-top: 18vh;
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 80px rgba(0,0,0,.50);
+}
+
+.glass-slab {
+  border-radius: 18px;
+  background: var(--glass-2);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.38);
+}
+
+input {
+  width:100%;
+  padding: 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.26);
+  color: var(--text);
+  outline: none;
+  margin-bottom: 14px;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+.primary-btn {
+  font-family: var(--font-en);
+  letter-spacing: .14em;
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.28);
+  color: rgba(230,248,255,.92);
+  cursor:pointer;
+  transition:
+    transform .12s ease,
+    box-shadow .12s ease,
+    border-color .12s ease,
+    opacity .12s ease;
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(90, 220, 255, .55);
+  box-shadow: 0 16px 56px rgba(0,0,0,.42);
+}
+
+.primary-btn:active {
+  transform: translateY(0px);
+}
+
+.primary-btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+.primary-btn.subtle {
+  background: rgba(0,0,0,.18);
+}
+
+.mini-btn {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.20);
+  color: rgba(230,248,255,.88);
+  cursor:pointer;
+}
+
+/* ===== タイトル ===== */
+#scene-title::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1200px 600px at 50% 30%, rgba(0,0,0,.10), rgba(0,0,0,.52)),
+    url("./assets/fantasy_bg.png") center/cover no-repeat;
+  filter: saturate(1.12) contrast(1.06) brightness(1.03);
+  z-index:-2;
+}
+
+.title-ui {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+.title-branding {
+  text-align:center;
+  padding:44px 56px;
+  border-radius:22px;
+  background: linear-gradient(135deg, rgba(10,12,16,.38), rgba(10,12,16,.16));
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 80px rgba(0,0,0,.45);
+  min-width: min(860px, 92vw);
+}
+
+.main-logo {
+  font-family: var(--font-en);
+  font-size: clamp(44px, 5.4vw, 96px);
+  letter-spacing: .10em;
+  margin: 0 0 10px 0;
+  color: rgba(230, 248, 255, .95);
+}
+
+.jp-title {
+  margin: 0;
+  font-size: clamp(18px, 2.0vw, 30px);
+  letter-spacing: .20em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tagline {
+  margin: 14px 0 0 0;
+  font-family: var(--font-en);
+  letter-spacing: .20em;
+  color: rgba(255,255,255,.58);
+  font-size: 13px;
+}
+
+.start-trigger {
+  margin-top: 22px;
+  display:flex;
+  justify-content:center;
+}
+
+.micro-note {
+  margin: 14px 0 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,.50);
+}
+
+/* タイトル光る */
+.glow {
+  animation: titleGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(90,220,255,.16),
+      0 0 26px rgba(90,220,255,.10),
+      0 0 54px rgba(90,220,255,.08);
+    filter: brightness(1.0);
+  }
+  45% {
+    text-shadow:
+      0 0 14px rgba(90,220,255,.30),
+      0 0 34px rgba(90,220,255,.18),
+      0 0 72px rgba(90,220,255,.10);
+    filter: brightness(1.06);
+  }
+  70% {
+    text-shadow:
+      0 0 9px rgba(90,220,255,.14),
+      0 0 24px rgba(90,220,255,.10),
+      0 0 44px rgba(90,220,255,.08);
+    filter: brightness(0.99);
+  }
+}
+
+/* ===== ログイン選択 ===== */
+#scene-loginChoice::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 520px at 50% 25%, rgba(0,0,0,.14), rgba(0,0,0,.78)),
+    url("./assets/login_bg.png") center/cover no-repeat;
+  filter: saturate(1.05) contrast(1.03) brightness(1.02);
+  z-index:-2;
+}
+
+.choice-row {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.login-note {
+  margin: 14px 0 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.6;
+}
+
+/* ===== アバター儀式 ===== */
+#scene-avatarRitual::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(1000px 600px at 50% 25%, rgba(0,0,0,.12), rgba(0,0,0,.80)),
+    url("./assets/avatar_bg.png") center/cover no-repeat;
+  filter: saturate(1.08) contrast(1.04) brightness(1.02);
+  z-index:-2;
+}
+
+.ritual-wrap {
+  height:100vh;
+  width:100vw;
+  padding: 22px;
+  display:flex;
+  flex-direction:column;
+  gap: 14px;
+}
+
+.ritual-head,
+.ritual-foot {
+  padding: 14px 16px;
+}
+
+.ritual-head h2 {
+  margin:0 0 4px 0;
+  letter-spacing:.08em;
+}
+
+.ritual-head p {
+  margin:0;
+  color: rgba(255,255,255,.62);
+}
+
+.avatar-grid {
+  flex:1;
+  overflow:auto;
+  padding: 10px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.avatar-card {
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.22);
+  cursor:pointer;
+  overflow:hidden;
+  transition:
+    transform .12s ease,
+    border-color .12s ease,
+    box-shadow .12s ease;
+}
+
+.avatar-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(90,220,255,.50);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.avatar-card.selected {
+  border-color: rgba(90,220,255,.85);
+  box-shadow:
+    0 0 0 2px rgba(90,220,255,.25),
+    0 18px 60px rgba(0,0,0,.45);
+}
+
+.avatar-card img {
+  width:100%;
+  height: 120px;
+  object-fit: cover;
+  display:block;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.avatar-card .meta {
+  padding: 10px 10px 12px;
+}
+
+.avatar-card .name {
+  font-family: var(--font-en);
+  letter-spacing:.10em;
+  font-size: 14px;
+}
+
+.avatar-card .desc {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,.62);
+}
+
+.ritual-foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 12px;
+}
+
+.selected-info {
+  color: rgba(255,255,255,.70);
+}
+
+/* ===== マップ（グリッド・タクティカル） ===== */
+#scene-homeMap::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(900px 700px at 50% 25%, rgba(255,255,255,.05), rgba(0,0,0,.92)),
+    url("./assets/map_bg.png") center/cover no-repeat;
+  opacity: .85;
+  z-index:-2;
+}
+
+.map-hud {
+  position:fixed;
+  top: 88px;
+  left: 18px;
+  right: 18px;
+  padding: 12px 14px;
+  z-index:9;
+}
+
+.hud-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 12px;
+}
+
+.hud-row h2 {
+  margin:0;
+  font-family: var(--font-en);
+  letter-spacing:.10em;
+  font-size: 16px;
+}
+
+.hud-right {
+  font-family: var(--font-en);
+  letter-spacing:.06em;
+  display:flex;
+  align-items:center;
+  gap: 8px;
+}
+
+.hud-sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,.58);
+}
+
+.tactical-map {
+  position:absolute;
+  top: 170px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 18px 26px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.grid-board {
+  width: min(1100px, 96vw);
+  aspect-ratio: 16 / 9;
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 120px rgba(0,0,0,.55);
+}
+
+.pref-tile {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 8px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:
+    transform .10s ease,
+    border-color .10s ease,
+    box-shadow .10s ease,
+    opacity .10s ease;
+  user-select:none;
+}
+
+.pref-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(90,220,255,.45);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.pref-tile .label {
+  font-size: 12px;
+  line-height: 1.15;
+  color: rgba(255,255,255,.86);
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+
+/* 解放済みネオン発光 */
+.pref-tile.cleared {
+  border-color: rgba(90,220,255,.70);
+  box-shadow:
+    0 0 0 2px rgba(90,220,255,.14),
+    0 0 18px rgba(90,220,255,.22),
+    0 0 38px rgba(90,220,255,.12);
+}
+
+.pref-tile.cleared::after {
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(90,220,255,.22), rgba(90,220,255,0) 60%);
+  animation: neonPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% { transform: scale(1.0); opacity: .55; }
+  50%      { transform: scale(1.08); opacity: .85; }
+}
+
+/* ===== バトル（簡易） ===== */
+#scene-battle {
+  background:
+    radial-gradient(900px 700px at 50% 25%, rgba(255,255,255,.06), rgba(0,0,0,.92));
+}
+
+.battle-header {
+  padding: 110px 24px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.hp-gauge {
+  width: 240px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+}
+
+#enemy-hp-fill,
+#player-hp-fill {
+  height:100%;
+  width:100%;
+  background: rgba(90, 220, 255, .70);
+}
+
+#enemy-view {
+  font-size: 74px;
+  text-align:center;
+  margin-top: 20px;
+}
+
+.battle-interaction {
+  position:absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  display:flex;
+  justify-content:center;
+  gap: 18px;
+  align-items:flex-end;
+}
+
+#quiz-card {
+  width: min(560px, 92vw);
+}
+
+#btn-quiz-submit {
+  width:100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  color: var(--text);
+  cursor:pointer;
+}
+
+/* 低スペック端末配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation:none !important; }
+  .pref-tile.cleared::after { animation:none !important; }
+}
+/* =========================================================
+   HOTFIX UI (append-only)
+   ①タイトル：白い巨大文字を消す
+   ②ログイン：背景が下に落ちるのを上へ
+   ③地図：デカすぎを縮小して愛知が押せるように
+========================================================= */
+
+/* ① タイトル画面：中央の白い巨大 ARITHMETIC WAR を非表示 */
+#scene-title .main-logo{
+  display: none !important;
+}
+
+/* ② ログイン画面：背景を少し上へ（黒い上余白を減らす） */
+#scene-loginChoice::before{
+  background-position: center 20% !important; /* 10%〜30%で微調整可 */
+}
+
+/* ③ 地図：サイズを縮小（クリックできるように） */
+:root{
+  --map-scale: 1.05 !important; /* 1.00〜1.15が目安。今デカいならまず1.05 */
+}
+
+/* 地図枠を画面内に収める（スクロール無しで押せる） */
+#scene-homeMap #tactical-map{
+  height: min(68vh, 640px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* SVGを枠内フィット + スケール反映 */
+#scene-homeMap #tactical-map svg{
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: scale(var(--map-scale)) !important;
+  transform-origin: center center !important;
+}
+/* === MAP TUNING: scale up + hover glow (append-only) === */
+
+/* まず「SVGを抱えてそうな要素」を広めに捕まえる */
+#map, #mapView, #map-view, #tacticalMap, #tactical-map,
+.map, .map-view, .mapStage, .map-stage, .tactical-map, .map-wrap, .mapWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG本体を拡大（下に余白がある分を埋める） */
+#map svg, #mapView svg, #map-view svg, #tacticalMap svg, #tactical-map svg,
+.map svg, .map-view svg, .mapStage svg, .map-stage svg, .tactical-map svg, .map-wrap svg, .mapWrap svg,
+svg#japan, svg#japanMap, svg#japan-map, svg[data-map="japan"] {
+  width: min(1100px, 92vw);
+  height: auto;
+  max-height: calc(100vh - 220px); /* 上のUI分を避けつつ、縦方向を使う */
+  transform: scale(1.45);          /* ← ここで一回り大きく */
+  transform-origin: 50% 55%;
+}
+
+/* 都道府県パーツが反応するように（data-pref / data-code などを想定） */
+svg [data-pref], svg [data-code], svg [data-id],
+svg path[id^="pref"], svg path[id^="p"], svg g[id^="pref"], svg g[id^="p"] {
+  cursor: pointer;
+  pointer-events: all;
+  transition: filter .12s ease, opacity .12s ease, stroke .12s ease;
+}
+
+/* ホバーで「少し光る」演出（昨日のやつの復活） */
+svg [data-pref]:hover, svg [data-code]:hover, svg [data-id]:hover,
+svg path[id^="pref"]:hover, svg path[id^="p"]:hover,
+svg g[id^="pref"]:hover, svg g[id^="p"]:hover {
+  filter: drop-shadow(0 0 8px rgba(110, 245, 255, .9))
+          drop-shadow(0 0 18px rgba(110, 245, 255, .35));
+  stroke: rgba(110, 245, 255, .9);
+  opacity: 1;
+}
+/* =========================
+   ENEMY HIT FX (append only)
+   ========================= */
+
+/* 敵画像に付くクラス */
+.enemy-hitfx {
+  animation: enemyHitShake 180ms ease-in-out 1;
+  filter: brightness(1.25) contrast(1.15);
+}
+
+/* 白フラッシュっぽい */
+.enemy-hitfx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  pointer-events: none;
+  animation: enemyHitFlash 180ms ease-out 1;
+  mix-blend-mode: screen;
+}
+
+/* 敵スプライト要素が position:static の場合に備えて */
+.enemy-sprite-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes enemyHitShake {
+  0%   { transform: translateX(0) translateY(0) scale(1); }
+  20%  { transform: translateX(-6px) translateY(1px)  scale(1.01); }
+  40%  { transform: translateX(5px)  translateY(-1px) scale(1.01); }
+  60%  { transform: translateX(-4px) translateY(1px)  scale(1.01); }
+  80%  { transform: translateX(3px)  translateY(-1px) scale(1.00); }
+  100% { transform: translateX(0) translateY(0) scale(1); }
+}
+
+@keyframes enemyHitFlash {
+  0%   { opacity: 0; }
+  25%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* --- バトル画面UI上書きパッチ --- */
+
+/* ① 元の「紅炎魔導」などの属性表示を強制非表示 */
+#quiz-attribute-icon, 
+#quiz-attribute-name, 
+#quiz-info {
+  display: none !important;
+}
+
+/* ② 左上に元々あった敵名表示を透明にする */
+.battle-header h3, 
+#battle-enemy-name {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ③ 計算パネル内に追加するメッセージの見た目 */
+.dynamic-msg-area {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+  text-align: left;
+  font-family: var(--font-jp);
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+/* --- 日本地図 1.15倍スケール・シンプル調整パッチ --- */
+
+/* 地図本体を1.15倍にし、中央から拡大する */
+#scene-homeMap #tactical-map svg {
+  transform: scale(1.15) !important;
+  transform-origin: center center !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 70vh !important; /* 縦にはみ出さないよう制限 */
+}
+
+/* 枠の中で地図が常に真ん中に来るようにする */
+#scene-homeMap #tactical-map {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: calc(100vh - 200px) !important;
+  overflow: hidden !important;
+  margin-top: 20px !important;
+}
+
+/* 愛知県(23)を少しだけ見やすくする設定（サイズには影響しません） */
+#tactical-map [data-code="23"] {
+  fill: rgba(0, 212, 255, 0.3) !important;
+  stroke: #fff !important;
+  stroke-width: 1px !important;
+}
